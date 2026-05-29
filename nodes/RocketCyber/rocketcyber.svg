@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
+  <title>RocketCyber</title>
+  <!-- Background: rounded square in RocketCyber brand navy -->
+  <rect width="60" height="60" rx="10" ry="10" fill="#1B2A4A"/>
+  <!-- Rocket body -->
+  <ellipse cx="30" cy="26" rx="7" ry="12" fill="#F2542D"/>
+  <!-- Rocket nose cone -->
+  <polygon points="30,10 23,22 37,22" fill="#ffffff"/>
+  <!-- Rocket fins -->
+  <polygon points="23,32 17,42 27,36" fill="#F2542D"/>
+  <polygon points="37,32 43,42 33,36" fill="#F2542D"/>
+  <!-- Rocket window -->
+  <circle cx="30" cy="27" r="3" fill="#ffffff" opacity="0.9"/>
+  <!-- Exhaust flame -->
+  <ellipse cx="30" cy="42" rx="4" ry="6" fill="#F2542D" opacity="0.7"/>
+  <ellipse cx="30" cy="44" rx="2" ry="4" fill="#ffffff" opacity="0.5"/>
+</svg>

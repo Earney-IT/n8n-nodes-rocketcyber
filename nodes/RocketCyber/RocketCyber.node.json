@@ -1,0 +1,16 @@
+{
+	"node": "n8n-nodes-rocketcyber.rocketCyber",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Security"],
+	"subcategories": {
+		"Security": ["SOC", "Incident Response"]
+	},
+	"resources": {
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Earney-IT/n8n-nodes-rocketcyber"
+			}
+		]
+	}
+}

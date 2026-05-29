@@ -1,0 +1,65 @@
+{
+	"name": "n8n-nodes-rocketcyber",
+	"version": "0.1.0",
+	"description": "RocketCyber (Kaseya managed SOC) node for n8n — query incidents, agents, events, firewalls, Microsoft 365, Defender status, and accounts. AI-agent ready.",
+	"license": "MIT",
+	"homepage": "https://github.com/Earney-IT/n8n-nodes-rocketcyber",
+	"keywords": [
+		"n8n-community-node-package",
+		"rocketcyber",
+		"kaseya",
+		"soc",
+		"mdr",
+		"siem",
+		"security",
+		"msp"
+	],
+	"author": {
+		"name": "Tristen Rice",
+		"email": "Tristen@earneyit.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Earney-IT/n8n-nodes-rocketcyber.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Earney-IT/n8n-nodes-rocketcyber/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "jest",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node build && npm test && n8n-node lint"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"CHANGELOG.md"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/RocketCyberApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/RocketCyber/RocketCyber.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"@types/jest": "^30.0.0",
+		"jest": "^30.4.2",
+		"prettier": "3.8.3",
+		"release-it": "20.0.1",
+		"ts-jest": "^29.4.11",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
