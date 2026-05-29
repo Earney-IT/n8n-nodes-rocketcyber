@@ -1,17 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
-  <title>RocketCyber</title>
-  <!-- Background: rounded square in RocketCyber brand navy -->
-  <rect width="60" height="60" rx="10" ry="10" fill="#1B2A4A"/>
-  <!-- Rocket body -->
-  <ellipse cx="30" cy="26" rx="7" ry="12" fill="#F2542D"/>
-  <!-- Rocket nose cone -->
-  <polygon points="30,10 23,22 37,22" fill="#ffffff"/>
-  <!-- Rocket fins -->
-  <polygon points="23,32 17,42 27,36" fill="#F2542D"/>
-  <polygon points="37,32 43,42 33,36" fill="#F2542D"/>
-  <!-- Rocket window -->
-  <circle cx="30" cy="27" r="3" fill="#ffffff" opacity="0.9"/>
-  <!-- Exhaust flame -->
-  <ellipse cx="30" cy="42" rx="4" ry="6" fill="#F2542D" opacity="0.7"/>
-  <ellipse cx="30" cy="44" rx="2" ry="4" fill="#ffffff" opacity="0.5"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="198.2 -2.6 54 54" width="60" height="60">
+    <title>RocketCyber</title>
+    <g transform="translate(0.000000, -1.000000)" fill="#84BF41" fill-rule="evenodd" stroke="none">
+        <polyline points="233.569 22.473 242.797 0.928 226.316 17.593 216.222 16.532 207.641 29.286 213.431 24.18 220.998 25.002 216.418 30.826 222.46 31.154 225.04 36.627 228.71 30.19 232.322 36.89 229.773 44.177 238.355 31.423 233.569 22.473"></polyline>
+        <path d="M220.431,42.165 L220.304,40.518 L218.261,42.133 L218.116,40.237 L215.183,41.935 L215.651,38.579 L213.84,39.159 L214.567,36.658 L212.992,37.16 L213.52,34.952 L219.671,35.173 L222.251,40.875 L220.431,42.165 Z M221.39,32.563 L211.235,32.309 L207.856,39.666 L211.191,37.72 L208.554,43.969 L212.392,41.725 L209.849,49.866 L216.432,44.443 L215.8,48.844 L220.594,44.046 L220.048,47.869 L225.521,42.053 L221.39,32.563 L221.39,32.563 Z"></path>
+    </g>
 </svg>
