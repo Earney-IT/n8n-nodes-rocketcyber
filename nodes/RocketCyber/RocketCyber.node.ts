@@ -1,11 +1,16 @@
 import {
 	IExecuteFunctions,
+	ILoadOptionsFunctions,
 	INodeExecutionData,
+	INodePropertyOptions,
 	INodeType,
 	INodeTypeDescription,
 	NodeConnectionTypes,
 	NodeOperationError,
 } from 'n8n-workflow';
+import { buildProperties } from './shared/properties';
+import { executeRocketCyber } from './shared/engine';
+import { getApps } from './shared/methods';
 
 export class RocketCyber implements INodeType {
 	description: INodeTypeDescription = {
@@ -16,7 +21,7 @@ export class RocketCyber implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Query RocketCyber managed-SOC data: incidents, agents, events, firewalls, M365, Defender status, and accounts.',
+			'Query RocketCyber managed-SOC data: incidents, agents, events, firewalls, Microsoft 365, Defender status, apps, and accounts',
 		defaults: {
 			name: 'RocketCyber',
 		},
@@ -29,37 +34,15 @@ export class RocketCyber implements INodeType {
 				required: true,
 			},
 		],
-		properties: [
-			{
-				displayName: 'Resource',
-				name: 'resource',
-				type: 'options',
-				noDataExpression: true,
-				options: [
-					{ name: 'Incident', value: 'incident' },
-				],
-				default: 'incident',
+		properties: buildProperties(),
+	};
+
+	methods = {
+		loadOptions: {
+			async getApps(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+				return getApps.call(this);
 			},
-			{
-				displayName: 'Operation',
-				name: 'operation',
-				type: 'options',
-				noDataExpression: true,
-				displayOptions: {
-					show: {
-						resource: ['incident'],
-					},
-				},
-				options: [
-					{
-						name: 'Get Many',
-						value: 'getAll',
-						action: 'Get many incidents',
-					},
-				],
-				default: 'getAll',
-			},
-		],
+		},
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
@@ -68,23 +51,18 @@ export class RocketCyber implements INodeType {
 
 		for (let i = 0; i < items.length; i++) {
 			try {
-				// TODO: wire dispatch to resource/operation handlers
-				out.push({
-					json: {
-						message: 'RocketCyber node scaffold — operations not yet implemented.',
-						resource: this.getNodeParameter('resource', i, ''),
-						operation: this.getNodeParameter('operation', i, ''),
-					},
-					pairedItem: { item: i },
-				});
+				const rows = await executeRocketCyber.call(this, i);
+				for (const row of rows) {
+					out.push({ json: row, pairedItem: { item: i } });
+				}
 			} catch (err) {
 				if (this.continueOnFail()) {
-					out.push({ json: { error: (err as Error).message }, pairedItem: i });
-				} else {
-					const e = err as { context?: { itemIndex?: number } };
-					if (e.context) e.context.itemIndex = i;
-					throw new NodeOperationError(this.getNode(), err as Error, { itemIndex: i });
+					out.push({ json: { error: (err as Error).message }, pairedItem: { item: i } });
+					continue;
 				}
+				// Engine/transport already raise NodeApiError/NodeOperationError; wrapping
+				// preserves their message while attaching the failing item index.
+				throw new NodeOperationError(this.getNode(), err as Error, { itemIndex: i });
 			}
 		}
 

@@ -38,5 +38,7 @@ export function makeCtx(opts: {
     additionalData: opts.isTool ? { isToolExecution: true } : {},
     _calls: calls,
   };
-  return ctx;
+  // Returned loosely-typed: this fake stands in for several n8n context
+  // interfaces (IExecuteFunctions, ILoadOptionsFunctions, ...) across tests.
+  return ctx as any;
 }

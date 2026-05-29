@@ -134,9 +134,11 @@ test('maps 404 response to "Not found" error', async () => {
 test('throws NodeOperationError when no response (network failure)', async () => {
   const ctx = makeCtx();
   (ctx.helpers as any).httpRequestWithAuthentication = async () => {
-    throw new Error('ECONNREFUSED');
+    // Non-POSIX message: NodeOperationError rewrites known codes like
+    // ECONNREFUSED into friendly text, which would defeat a raw-message match.
+    throw new Error('upstream unreachable');
   };
   await expect(rocketCyberApiRequest.call(ctx, 'GET', 'account')).rejects.toThrow(
-    /ECONNREFUSED|request failed/i,
+    /upstream unreachable|request failed/i,
   );
 });
